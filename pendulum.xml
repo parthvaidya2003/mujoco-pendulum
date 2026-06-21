@@ -1,0 +1,51 @@
+<mujoco model="pendulum">
+
+    <option gravity="0 0 -9.81"
+            timestep="0.002"/>
+
+    <worldbody>
+
+        <!-- Floor -->
+        <geom
+            name="floor"
+            type="plane"
+            pos="0 0 0"
+            size="5 5 0.1"
+            rgba="0.8 0.8 0.8 1"/>
+
+        <!-- Base -->
+        <body name="base" pos="0 0 2">
+
+            <geom
+                type="box"
+                size="0.4 0.2 0.05"
+                rgba="0.2 0.2 0.8 1"/>
+
+            <!-- Pendulum -->
+            <body name="pendulum" pos="0 0 -0.05">
+
+                <joint
+                    name="hinge"
+                    type="hinge"
+                    axis="0 1 0"
+                    damping="0.5"/>
+
+                <geom
+                    type="capsule"
+                    fromto="0 0 0 0 0 -1"
+                    size="0.03"
+                    rgba="0.8 0.3 0.3 1"/>
+
+                <geom
+                    type="sphere"
+                    pos="0 0 -1"
+                    size="0.1"
+                    rgba="1 0 0 1"/>
+
+            </body>
+
+        </body>
+
+    </worldbody>
+
+</mujoco>
